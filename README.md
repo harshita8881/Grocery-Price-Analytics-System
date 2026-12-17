@@ -1,4 +1,4 @@
-# Personal Inflation Tracker
+# Grocery Price Analytics System
 
 A Python project that aims to help users track grocery prices from receipts, estimate changes in their personal grocery basket, and compare those changes with official U.S. CPI data.
 
