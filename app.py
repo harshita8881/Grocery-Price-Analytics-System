@@ -10,6 +10,13 @@ st.write("Track grocery prices from receipts and explore how your personal baske
 
 init_db()
 
+# Store OCR text and parsed data across Streamlit reruns
+if "ocr_text" not in st.session_state:
+    st.session_state.ocr_text = ""
+
+if "parsed_data" not in st.session_state:
+    st.session_state.parsed_data = None
+
 tab1, tab2 = st.tabs(["Upload receipt", "Purchase history"])
 
 with tab1:
@@ -18,18 +25,54 @@ with tab1:
         temp_path = "uploaded_receipt." + uploaded.name.rsplit(".", 1)[-1].lower()
         with open(temp_path, "wb") as f:
             f.write(uploaded.getbuffer())
+
+
+
+
+        
         if st.button("Read receipt"):
-            text = extract_text(temp_path)
-            st.text_area("OCR text (review before parsing)", text, height=180)
-            parsed = parse_receipt_text(text)
-            if parsed:
-                df = pd.DataFrame(parsed)
+
+          with st.spinner("Reading receipt..."):
+           st.session_state.ocr_text = extract_text(temp_path)
+        st.session_state.parsed_data = None
+
+          
+         # Display OCR text outside the Read receipt button condition
+        if st.session_state.ocr_text:
+
+             st.subheader("Review and correct OCR text")
+
+             edited_text = st.text_area(
+            "Edit the extracted text if necessary",
+            key="ocr_text",
+            height=200
+    )
+             if st.button("Process corrected text"):
+                 parsed=parse_receipt_text(edited_text)
+
+                 if parsed:
+                     st.session_state.parsed_data=parsed
+                     st.success("Reciept text processed successfully.")
+                 else:
+                     st.session_state.parsed_data=None
+                     st.warning("No product-price pairs were detected. Please check the text or enter data manually.")
+                      
+                 
+
+
+
+            
+             if st.session_state.parsed_data:
+
+                df = pd.DataFrame(st.session_state.parsed_data)
+
+                st.subheader("Extracted Purchases")
                 st.dataframe(df, use_container_width=True)
+
                 if st.button("Save extracted purchases"):
                     insert_purchases(df.to_dict("records"))
                     st.success(f"Saved {len(df)} purchase(s).")
-            else:
-                st.warning("No product-price pairs were detected. You can improve the parser or enter data manually.")
+
 
 with tab2:
     records = get_purchases()

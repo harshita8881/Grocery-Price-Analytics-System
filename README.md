@@ -1,4 +1,4 @@
-# Grocery Price Analytics System
+# Personal Inflation Tracker
 
 A Python project that aims to help users track grocery prices from receipts, estimate changes in their personal grocery basket, and compare those changes with official U.S. CPI data.
 
@@ -25,16 +25,11 @@ Python, Tesseract OCR, Pandas, SQLite, Streamlit, Requests, BLS API.
 
    ```bash
    python -m venv venv
-   ```
-   ```bash
    # Windows:
    venv\Scripts\activate
-   ```
-   ```bash
    # macOS/Linux:
    source venv/bin/activate
    ```
-   
 
 4. Install dependencies:
 
@@ -60,8 +55,7 @@ The app creates `inflation_tracker.db` automatically on first run. The database 
 - Normalize prices by unit before comparing products.
 - Add duplicate-import protection.
 - Connect CPI observations to matching monthly periods and display a comparison chart.
-- Expand test coverage for receipt parsing, database operations, and CPI integration.
-- Add deployment configuration.
+- Add tests and deployment configuration.
 
 ## Data and privacy
 

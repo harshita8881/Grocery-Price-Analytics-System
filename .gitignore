@@ -1,12 +1,11 @@
-
 # Python
 __pycache__/
 *.py[cod]
-venv/
 .venv/
+venv/
 .env
 
-# Local databases and data
+# Local data and databases
 *.db
 *.sqlite
 *.sqlite3
@@ -19,7 +18,7 @@ venv/
 # Streamlit
 .streamlit/secrets.toml
 
-# Editors and operating systems
-.vscode/
+# OS / editor
 .DS_Store
 Thumbs.db
+.vscode/
